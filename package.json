@@ -1,0 +1,17 @@
+{
+  "name": "documentai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prestart:clean": "powershell -ExecutionPolicy Bypass -File scripts/kill-ports.ps1",
+    "start:clean": "npm run prestart:clean && npm start",
+    "start": "concurrently -n server,client,ai -c blue,green,magenta \"npm run start --prefix server\" \"npm run start --prefix client\" \"node scripts/start-ai.js\"",
+    "start:server": "npm run start --prefix server",
+    "start:client": "npm run start --prefix client",
+    "start:ai": "node scripts/start-ai.js",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client && cd ai-service && python -m venv venv && node ../scripts/setup-ai.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

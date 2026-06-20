@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+server/uploads/*
+!server/uploads/.gitkeep
+ai-service/test_sample.png
+ai-service/venv/
+dist/
+build/
